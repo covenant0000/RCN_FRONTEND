@@ -18,6 +18,7 @@ import TestimonyPage from './pages/TestimonyPage';
 import CentersPage from './pages/CentersPage';
 import OtherCentersPage from './pages/OtherCentersPage';
 import PublicDepartmentsPage from './pages/DepartmentsPage';
+import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 // Auth Pages
@@ -76,6 +77,7 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="/contact" element={<ContactPage />} />
 
             {/* Conference sub-pages (reuse Events) */}
             <Route path="/conferences/iec" element={<EventsPage />} />
