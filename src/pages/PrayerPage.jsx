@@ -56,24 +56,24 @@ const PrayerPage = () => {
       />
 
       <section className="section-padding bg-gray-50 dark:bg-[#0D1527]">
-        <div className="container-custom grid lg:grid-cols-3 gap-10 max-w-5xl mx-auto">
+        <div className="container-custom grid lg:grid-cols-3 gap-8 lg:gap-10 max-w-5xl mx-auto">
           {/* Sidebar Info */}
           <div className="lg:col-span-1 space-y-6">
             <div>
               <p className="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3">
                 We Pray Together
               </p>
-              <h2 className="font-display text-2xl font-bold text-primary mb-4">
+              <h2 className="font-display text-2xl font-bold text-primary dark:text-white mb-4">
                 Your Request Matters
               </h2>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
                 The RCN Prayer Ministry intercedes daily for members and families. Submit your request and
                 know that you are covered in prayer.
               </p>
             </div>
 
-            <div className="bg-white dark:bg-[#141F36] rounded-2xl p-5 border border-gray-100 space-y-4">
-              <h3 className="font-semibold text-primary text-sm">Prayer Meeting Times</h3>
+            <div className="bg-white dark:bg-[#141F36] rounded-2xl p-5 border border-gray-100 dark:border-white/10 space-y-4">
+              <h3 className="font-semibold text-primary dark:text-white text-sm">Prayer Meeting Times</h3>
               {[
                 { day: 'Monday–Friday', time: '6:00 AM – 7:00 AM', label: 'Morning Devotion' },
                 { day: 'Wednesday', time: '6:00 PM – 8:00 PM', label: 'Mid-week Prayer' },
@@ -81,8 +81,8 @@ const PrayerPage = () => {
                 { day: 'Sunday', time: 'After Service', label: 'Altars of Prayer' },
               ].map((t) => (
                 <div key={t.label} className="border-l-2 border-accent/30 pl-3">
-                  <div className="text-xs font-medium text-gray-900">{t.label}</div>
-                  <div className="text-xs text-gray-500">{t.day} · {t.time}</div>
+                  <div className="text-xs font-medium text-gray-900 dark:text-white">{t.label}</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">{t.day} · {t.time}</div>
                 </div>
               ))}
             </div>
@@ -98,21 +98,21 @@ const PrayerPage = () => {
           </div>
 
           {/* Prayer Form */}
-          <div className="lg:col-span-2 bg-white dark:bg-[#141F36] rounded-2xl shadow-sm border border-gray-100 p-8">
-            <h3 className="font-display text-xl font-bold text-primary mb-6 flex items-center gap-2">
+          <div className="lg:col-span-2 bg-white dark:bg-[#141F36] rounded-2xl shadow-sm border border-gray-100 dark:border-white/10 p-5 sm:p-8">
+            <h3 className="font-display text-xl font-bold text-primary dark:text-white mb-6 flex items-center gap-2">
               <MessageSquare className="w-5 h-5 text-accent" /> Submit Your Prayer Request
             </h3>
 
             {success ? (
               <div className="text-center py-8">
-                <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 rounded-full bg-green-100 dark:bg-green-950/40 flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="w-8 h-8 text-green-500" />
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Prayer Request Submitted</h4>
-                <p className="text-gray-500 text-sm mb-6">
+                <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Prayer Request Submitted</h4>
+                <p className="text-gray-500 dark:text-gray-300 text-sm mb-6">
                   Thank you for sharing your heart. Our prayer team will intercede on your behalf.
                 </p>
-                <button onClick={() => setSuccess(false)} className="btn-primary">
+                <button onClick={() => setSuccess(false)} className="btn-primary w-full sm:w-auto">
                   Submit Another Request
                 </button>
               </div>
@@ -178,15 +178,15 @@ const PrayerPage = () => {
                     required
                   />
 
-                  <label className="flex items-center gap-3 cursor-pointer text-sm text-gray-700">
+                  <label className="flex items-start gap-3 min-h-[44px] py-1 cursor-pointer text-sm text-gray-700 dark:text-gray-300">
                     <input
                       type="checkbox"
                       name="isConfidential"
                       checked={values.isConfidential}
                       onChange={handleChange}
-                      className="rounded text-accent focus:ring-accent"
+                      className="w-5 h-5 mt-0.5 rounded text-accent focus:ring-accent shrink-0"
                     />
-                    Keep my request confidential (only seen by prayer leaders)
+                    <span>Keep my request confidential (only seen by prayer leaders)</span>
                   </label>
 
                   <button type="submit" disabled={loading} className="btn-primary w-full py-3.5" id="prayer-submit">

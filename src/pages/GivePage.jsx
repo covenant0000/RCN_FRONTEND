@@ -69,18 +69,18 @@ const GivePage = () => {
   if (success) {
     return (
       <PublicLayout>
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 pt-20">
-          <div className="max-w-md w-full text-center p-8">
-            <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
+        <div className="min-h-dvh flex items-center justify-center bg-gray-50 dark:bg-[#0D1527] pt-24 pb-12 px-4">
+          <div className="max-w-md w-full text-center p-6 sm:p-8">
+            <div className="w-20 h-20 rounded-full bg-green-100 dark:bg-green-950/40 flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-10 h-10 text-green-500" />
             </div>
-            <h1 className="font-display text-3xl font-bold text-primary mb-3">Thank You!</h1>
-            <p className="text-gray-600 mb-6">
+            <h1 className="font-display text-3xl font-bold text-primary dark:text-white mb-3">Thank You!</h1>
+            <p className="text-gray-600 dark:text-gray-300 mb-6">
               Your generous gift of <strong>₦{finalAmount.toLocaleString()}</strong> for{' '}
               <strong>{purpose}</strong> has been received. God bless you abundantly!
             </p>
             <button onClick={() => { setSuccess(false); setAmount(''); setCustomAmount(''); }}
-              className="btn-primary">
+              className="btn-primary w-full sm:w-auto">
               Give Again
             </button>
           </div>
@@ -98,19 +98,19 @@ const GivePage = () => {
         bgImage="/community-bg.jpg"
       />
 
-      <section className="section-padding bg-gray-50">
-        <div className="container-custom grid lg:grid-cols-2 gap-12 items-start max-w-5xl mx-auto">
+      <section className="section-padding bg-gray-50 dark:bg-[#0D1527]">
+        <div className="container-custom grid lg:grid-cols-2 gap-8 lg:gap-12 items-start max-w-5xl mx-auto">
           {/* Why Give */}
           <div>
             <p className="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3">Partner With Us</p>
-            <h2 className="font-display text-3xl font-bold text-primary mb-5">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-primary dark:text-white mb-5">
               Your Giving Matters
             </h2>
             <blockquote className="text-gray-700 dark:text-gray-300 italic mb-6 leading-relaxed border-l-2 border-accent pl-4">
               "Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver."
               <span className="block text-accent font-semibold not-italic text-sm mt-2">— 2 Corinthians 9:7 (KJV)</span>
             </blockquote>
-            <p className="text-gray-600 mb-6 leading-relaxed">
+            <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
               Every gift you sow into the vision of RCN goes towards reaching nations, training workers
               for harvest, and establishing the Kingdom of God across the earth.
             </p>
@@ -127,8 +127,8 @@ const GivePage = () => {
                     {item.icon}
                   </div>
                   <div>
-                    <div className="font-semibold text-gray-900 text-sm">{item.title}</div>
-                    <div className="text-gray-500 text-sm">{item.desc}</div>
+                    <div className="font-semibold text-gray-900 dark:text-white text-sm">{item.title}</div>
+                    <div className="text-gray-500 dark:text-gray-400 text-sm">{item.desc}</div>
                   </div>
                 </div>
               ))}
@@ -146,8 +146,8 @@ const GivePage = () => {
           </div>
 
           {/* Donation Form */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-            <h3 className="font-display text-xl font-bold text-primary mb-6 flex items-center gap-2">
+          <div className="bg-white dark:bg-[#141F36] rounded-2xl shadow-sm border border-gray-100 dark:border-white/10 p-5 sm:p-8">
+            <h3 className="font-display text-xl font-bold text-primary dark:text-white mb-6 flex items-center gap-2">
               <Heart className="w-5 h-5 text-accent" /> Make a Donation
             </h3>
 
@@ -161,19 +161,19 @@ const GivePage = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Purpose */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Giving Purpose
                 </label>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {PURPOSES.map((p) => (
                     <button
                       key={p}
                       type="button"
                       onClick={() => setPurpose(p)}
-                      className={`px-3 py-2.5 rounded-xl text-sm font-medium text-left transition-all ${
+                      className={`min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-medium text-left transition-all ${
                         purpose === p
                           ? 'bg-accent text-white shadow-sm'
-                          : 'bg-gray-50 text-gray-600 border border-gray-200 hover:border-accent hover:text-accent'
+                          : 'bg-gray-50 dark:bg-[#0D1527] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-white/10 hover:border-accent hover:text-accent'
                       }`}
                     >
                       {p}
@@ -184,19 +184,19 @@ const GivePage = () => {
 
               {/* Amount Presets */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Select Amount (₦)
                 </label>
-                <div className="grid grid-cols-3 gap-2 mb-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
                   {DONATION_PRESETS.map((preset) => (
                     <button
                       key={preset}
                       type="button"
                       onClick={() => handlePreset(preset)}
-                      className={`py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                      className={`min-h-[44px] py-2.5 rounded-xl text-sm font-semibold transition-all ${
                         amount === String(preset) && !customAmount
-                          ? 'bg-primary text-white'
-                          : 'bg-gray-50 border border-gray-200 text-gray-700 hover:border-accent hover:text-accent'
+                          ? 'bg-primary text-white border border-accent/40'
+                          : 'bg-gray-50 dark:bg-[#0D1527] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:border-accent hover:text-accent'
                       }`}
                     >
                       ₦{preset.toLocaleString()}
@@ -218,14 +218,14 @@ const GivePage = () => {
               </div>
 
               {/* Anonymous Toggle */}
-              <label className="flex items-center gap-3 cursor-pointer">
+              <label className="flex items-center gap-3 min-h-[44px] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isAnonymous}
                   onChange={(e) => setIsAnonymous(e.target.checked)}
-                  className="rounded text-accent focus:ring-accent"
+                  className="w-5 h-5 rounded text-accent focus:ring-accent"
                 />
-                <span className="text-sm text-gray-700">Give anonymously</span>
+                <span className="text-sm text-gray-700 dark:text-gray-300">Give anonymously</span>
               </label>
 
               {/* Donor Info */}

@@ -58,6 +58,7 @@ export const NAV_ITEMS = [
       { label: 'Prayer Request', path: '/prayer' },
       { label: 'Share Testimony', path: '/testimony' },
       { label: 'Membership Registration', path: '/register' },
+      { label: 'Departments', path: '/departments' },
     ],
   },
   {

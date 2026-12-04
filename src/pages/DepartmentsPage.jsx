@@ -5,6 +5,15 @@ import {
   Users,
   Radio,
   Sparkles,
+  UserCheck,
+  UserPlus,
+  HeartPulse,
+  Heart,
+  Sliders,
+  Megaphone,
+  Shield,
+  Building2,
+  Smile,
 } from 'lucide-react';
 import PublicLayout from '../components/layout/PublicLayout';
 import DepartmentsHero from '../components/departments/DepartmentsHero';
@@ -25,6 +34,19 @@ export const DEPARTMENT_ICONS = {
   'dep-004': Users,
   'dep-005': Radio,
   'dep-006': Sparkles,
+  protocol: UserCheck,
+  'sanctuary-keepers': Sparkles,
+  'follow-up': UserPlus,
+  medical: HeartPulse,
+  welfare: Heart,
+  ushering: Users,
+  technical: Sliders,
+  'sweet-psalmist': Music,
+  'prayer-cell': Flame,
+  'media-publicity': Megaphone,
+  'logistics-security': Shield,
+  facility: Building2,
+  children: Smile,
 };
 
 const DepartmentsPage = () => {

@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
 import { HeartHandshake, ArrowRight } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
 const CTASection = () => {
+  const { isAuthenticated } = useAuth();
+  const volunteerPath = isAuthenticated ? '/join-department' : '/register';
+
   return (
     <section
       className="relative py-20 md:py-24 bg-[#14213D] text-white overflow-hidden border-t border-b border-white/10"
@@ -30,10 +34,10 @@ const CTASection = () => {
           any of our teams. Service is a primary pathway for spiritual growth and impact.
         </p>
 
-        <div className="flex flex-wrap gap-4 justify-center items-center">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center items-center">
           <Link
-            to="/contact"
-            className="bg-[#D4A84F] text-[#14213D] hover:bg-[#E0BA68] px-8 py-3.5 rounded-full font-semibold text-sm md:text-base inline-flex items-center gap-2 shadow-sm transition-all duration-200 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#D4A84F]"
+            to={volunteerPath}
+            className="w-full sm:w-auto min-h-[44px] bg-[#D4A84F] text-[#14213D] hover:bg-[#E0BA68] px-8 py-3.5 rounded-full font-semibold text-sm md:text-base inline-flex items-center justify-center gap-2 shadow-sm transition-all duration-200 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#D4A84F]"
           >
             <span>Volunteer Now</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -41,7 +45,7 @@ const CTASection = () => {
 
           <Link
             to="/about"
-            className="btn-ghost border border-white/30 text-white hover:border-[#D4A84F] hover:text-[#D4A84F] px-8 py-3.5 rounded-full font-semibold text-sm md:text-base inline-flex items-center gap-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white"
+            className="w-full sm:w-auto min-h-[44px] btn-ghost border border-white/30 text-white hover:border-[#D4A84F] hover:text-[#D4A84F] px-8 py-3.5 rounded-full font-semibold text-sm md:text-base inline-flex items-center justify-center gap-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white"
           >
             Learn More About RCN
           </Link>

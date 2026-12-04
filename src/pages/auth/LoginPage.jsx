@@ -62,7 +62,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 bg-gray-50 dark:bg-[#0D1527]">
+    <div className="min-h-dvh overflow-x-clip grid lg:grid-cols-2 bg-gray-50 dark:bg-[#0D1527]">
       {/* ── Left panel ── */}
       <div className="hidden lg:flex flex-col justify-between p-12 relative overflow-hidden">
         {/* Background photo */}
@@ -98,21 +98,21 @@ const LoginPage = () => {
       </div>
 
       {/* ── Right panel ── */}
-      <div className="flex flex-col items-center justify-center px-6 py-12 md:px-12">
+      <div className="flex flex-col items-center justify-center px-4 sm:px-6 py-8 sm:py-12 md:px-12 pb-[max(2rem,env(safe-area-inset-bottom))]">
         <div className="w-full max-w-md">
 
           {/* mobile logo */}
-          <div className="flex items-center gap-3 mb-8 lg:hidden">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-accent-gradient flex items-center justify-center shadow-lg">
+          <div className="flex items-center gap-3 mb-6 sm:mb-8 lg:hidden">
+            <Link to="/" className="flex items-center gap-3 min-h-[44px]">
+              <div className="w-10 h-10 rounded-full bg-accent-gradient flex items-center justify-center shadow-lg shrink-0">
                 <span className="text-white font-bold text-sm">RCN</span>
               </div>
-              <span className="font-semibold text-primary dark:text-white">Remnant Christian Network</span>
+              <span className="font-semibold text-primary dark:text-white text-sm sm:text-base">Remnant Christian Network</span>
             </Link>
           </div>
 
-          <h1 className="font-display text-3xl font-bold text-primary dark:text-white mb-1">Welcome Back</h1>
-          <p className="text-gray-500 dark:text-gray-400 text-sm mb-8">Sign in to access your member portal</p>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-primary dark:text-white mb-1">Welcome Back</h1>
+          <p className="text-gray-500 dark:text-gray-400 text-sm mb-6 sm:mb-8">Sign in to access your member portal</p>
 
           {/* demo credentials */}
           <div className="bg-[#FAF8F2] dark:bg-[#0D1527] border border-[#14213D]/10 dark:border-white/10 rounded-2xl p-4 mb-6">
@@ -121,8 +121,9 @@ const LoginPage = () => {
               {['admin', 'pastor', 'member'].map((role) => (
                 <button
                   key={role}
+                  type="button"
                   onClick={() => fillDemo(role)}
-                  className="text-xs px-3 py-1.5 rounded-lg bg-[#D4A84F]/20 text-[#14213D] dark:text-[#FAF8F2] hover:bg-[#D4A84F]/30 transition-colors capitalize font-medium"
+                  className="min-h-[44px] sm:min-h-0 text-xs px-3.5 py-2 sm:py-1.5 rounded-lg bg-[#D4A84F]/20 text-[#14213D] dark:text-[#FAF8F2] hover:bg-[#D4A84F]/30 transition-colors capitalize font-medium"
                 >
                   {role}
                 </button>
@@ -173,7 +174,7 @@ const LoginPage = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -183,12 +184,12 @@ const LoginPage = () => {
             </div>
 
             {/* remember + forgot */}
-            <div className="flex items-center justify-between text-sm">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" className="rounded text-[#14213D] dark:text-[#D4A84F] focus:ring-[#D4A84F]" />
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+              <label className="flex items-center gap-2 min-h-[44px] cursor-pointer">
+                <input type="checkbox" className="w-4 h-4 rounded text-[#14213D] dark:text-[#D4A84F] focus:ring-[#D4A84F]" />
                 <span className="text-[#6B7280] dark:text-[#D1D5DB]">Remember me</span>
               </label>
-              <Link to="/forgot-password" className="text-[#14213D] dark:text-[#D4A84F] font-semibold hover:underline">
+              <Link to="/forgot-password" className="inline-flex items-center min-h-[44px] text-[#14213D] dark:text-[#D4A84F] font-semibold hover:underline">
                 Forgot password?
               </Link>
             </div>
@@ -197,7 +198,7 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 text-base font-semibold rounded-full flex items-center justify-center gap-2 transition-all bg-[#14213D] text-white hover:bg-[#1d2f55] dark:bg-[#D4A84F] dark:text-[#14213D] dark:hover:bg-[#E0BA68] disabled:opacity-60 disabled:cursor-not-allowed shadow-sm"
+              className="w-full min-h-[44px] py-3.5 text-base font-semibold rounded-full flex items-center justify-center gap-2 transition-all bg-[#14213D] text-white hover:bg-[#1d2f55] dark:bg-[#D4A84F] dark:text-[#14213D] dark:hover:bg-[#E0BA68] disabled:opacity-60 disabled:cursor-not-allowed shadow-sm"
               id="login-submit"
             >
               {loading

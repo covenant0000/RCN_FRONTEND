@@ -30,7 +30,7 @@ const NewsletterSection = () => {
       aria-labelledby="newsletter-heading"
     >
       <div className="container-custom max-w-4xl mx-auto px-4">
-        <div className="bg-white dark:bg-[#141F36] rounded-3xl border border-[rgba(20,33,61,0.08)] dark:border-white/10 p-8 md:p-12 shadow-sm text-center">
+        <div className="bg-white dark:bg-[#141F36] rounded-3xl border border-[rgba(20,33,61,0.08)] dark:border-white/10 p-6 sm:p-8 md:p-12 shadow-sm text-center">
           <div className="w-12 h-12 rounded-2xl bg-[#D4A84F]/10 dark:bg-[#D4A84F]/15 text-[#D4A84F] flex items-center justify-center mx-auto mb-5">
             <Mail className="w-6 h-6" aria-hidden="true" />
           </div>
@@ -69,12 +69,12 @@ const NewsletterSection = () => {
                     if (error) setError('');
                   }}
                   placeholder="Enter your email address"
-                  className="flex-1 px-5 py-3.5 rounded-full bg-[#FAF8F2] dark:bg-[#0D1527] border border-gray-200 dark:border-white/10 text-[#252525] dark:text-white placeholder:text-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4A84F] focus:border-transparent transition-all"
+                  className="flex-1 min-h-[44px] px-5 py-3.5 rounded-full bg-[#FAF8F2] dark:bg-[#0D1527] border border-gray-200 dark:border-white/10 text-[#252525] dark:text-white placeholder:text-gray-400 text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#D4A84F] focus:border-transparent transition-all"
                   aria-describedby={error ? 'newsletter-error' : undefined}
                 />
                 <button
                   type="submit"
-                  className="bg-[#D4A84F] text-[#14213D] hover:bg-[#E0BA68] px-7 py-3.5 rounded-full font-semibold text-sm transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D4A84F] cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] bg-[#D4A84F] text-[#14213D] hover:bg-[#E0BA68] px-7 py-3.5 rounded-full font-semibold text-sm transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D4A84F] cursor-pointer"
                 >
                   Subscribe
                 </button>

@@ -63,7 +63,7 @@ const Hero = () => {
   const slide = slides[current];
 
   return (
-    <section className="relative h-screen min-h-[700px] md:min-h-[800px] overflow-hidden">
+    <section className="relative h-dvh min-h-[560px] max-h-[920px] md:min-h-[760px] overflow-hidden">
       {/* Background Images */}
       {slides.map((s, i) => (
         <div
@@ -86,23 +86,23 @@ const Hero = () => {
       <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/65" />
 
       {/* Content */}
-      <div className="relative z-10 h-full container-custom flex flex-col justify-end items-center text-center pb-24">
-        <div key={current} className="animate-fade-in-up max-w-4xl">
-          <p className="text-accent text-sm font-semibold uppercase tracking-[0.25em] mb-4">
+      <div className="relative z-10 h-full container-custom flex flex-col justify-end items-center text-center pt-24 pb-16 sm:pb-24">
+        <div key={current} className="animate-fade-in-up max-w-4xl w-full">
+          <p className="text-accent text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] mb-3 sm:mb-4">
             Remnant Christian Network
           </p>
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl text-white leading-tight mb-6 drop-shadow-lg [text-shadow:0_2px_12px_rgba(0,0,0,0.5)]">
+          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-tight mb-4 sm:mb-6 drop-shadow-lg [text-shadow:0_2px_12px_rgba(0,0,0,0.5)]">
             {slide.title}{' '}
             <span className="block text-white">{slide.boldTitle}</span>
           </h1>
-          <p className="text-white/75 text-lg md:text-xl max-w-xl mx-auto mb-10 drop-shadow-lg">
+          <p className="text-white/80 text-base sm:text-lg md:text-xl max-w-xl mx-auto mb-7 sm:mb-10 drop-shadow-lg px-2">
             {slide.subtitle}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
             {/* Primary hero button: solid #D4A84F at 100% opacity, solid #14213D text */}
             <Link
               to={slide.cta.path}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#D4A84F] hover:bg-[#E0BA68] text-[#14213D] hover:text-[#14213D] font-semibold text-base transition-colors shadow-sm"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#D4A84F] hover:bg-[#E0BA68] text-[#14213D] hover:text-[#14213D] font-semibold text-sm sm:text-base transition-colors shadow-sm"
             >
               {slide.cta.label}
               <ArrowRight className="w-4 h-4" />
@@ -110,7 +110,7 @@ const Hero = () => {
             {/* Secondary hero button: solid dark navy at 75% with blur and solid white border/text */}
             <Link
               to={slide.ctaSecondary.path}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#14213D]/75 hover:bg-[#14213D]/95 backdrop-blur-[4px] text-white border-[1.5px] border-white font-semibold text-base transition-all"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#14213D]/75 hover:bg-[#14213D]/95 backdrop-blur-[4px] text-white border-[1.5px] border-white font-semibold text-sm sm:text-base transition-all"
             >
               <PlayCircle className="w-4 h-4" />
               {slide.ctaSecondary.label}
@@ -119,16 +119,21 @@ const Hero = () => {
         </div>
 
         {/* Slide Indicators */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2">
+        <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-1">
           {slides.map((_, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => setCurrent(i)}
-              className={`transition-all duration-300 rounded-full ${
-                i === current ? 'w-8 h-2 bg-accent' : 'w-2 h-2 bg-white/40 hover:bg-white/70'
-              }`}
+              className="min-h-[44px] min-w-[28px] flex items-center justify-center cursor-pointer"
               aria-label={`Slide ${i + 1}`}
-            />
+            >
+              <span
+                className={`block transition-all duration-300 rounded-full ${
+                  i === current ? 'w-8 h-2 bg-accent' : 'w-2 h-2 bg-white/40 hover:bg-white/70'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>
@@ -166,9 +171,9 @@ const StatsBar = () => {
 
 const AboutSection = () => (
   <section className="section-padding bg-white dark:bg-[#141F36]">
-    <div className="container-custom grid lg:grid-cols-2 gap-16 items-center">
+    <div className="container-custom grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
       {/* Images Grid */}
-      <div className="grid grid-cols-2 gap-4 h-[500px]">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 h-[300px] sm:h-[400px] lg:h-[500px]">
         <div className="rounded-2xl overflow-hidden row-span-2 shadow-2xl">
           <img
             src={pastor1}
@@ -197,17 +202,17 @@ const AboutSection = () => (
         <div className="inline-flex items-center px-3 py-1 rounded-full border border-[#D4A84F] bg-[#D4A84F]/15 text-[#14213D] dark:text-[#D4A84F] text-xs font-semibold uppercase tracking-wider mb-4">
           Point man
         </div>
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-primary dark:text-white uppercase tracking-tight mb-2 leading-tight">
+        <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-primary dark:text-white uppercase tracking-tight mb-2 leading-tight">
           MEET OUR PASTOR
         </h2>
-        <p className="text-xl md:text-2xl font-bold text-[#14213D] dark:text-[#D4A84F] font-display mb-4">
+        <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#14213D] dark:text-[#D4A84F] font-display mb-4">
           Rev. Paschal Chukwudi
         </p>
         <p className="text-[#6B7280] dark:text-gray-300 text-base leading-relaxed mb-8">
           Paschal Chukwudi is the Point man of Remnant Christian Network, Anambra chapter. He is a man committed to the work of the kingdom, and God has been using him mightily to bring restoration to people's lives.
         </p>
 
-        <div className="grid grid-cols-2 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-8">
           {[
             { icon: Heart, label: 'Apostolic Christianity' },
             { icon: Globe, label: 'International Reach' },
@@ -225,7 +230,7 @@ const AboutSection = () => (
 
         <Link
           to="/about"
-          className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#D4A84F] hover:bg-[#E0BA68] text-[#14213D] hover:text-[#14213D] font-semibold text-base transition-colors shadow-sm"
+          className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#D4A84F] hover:bg-[#E0BA68] text-[#14213D] hover:text-[#14213D] font-semibold text-base transition-colors shadow-sm"
         >
           Read Full Profile →
         </Link>
@@ -322,7 +327,7 @@ const EventsSection = () => {
           className="mb-12"
         />
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {events.map((event) => (
             <Link key={event.id} to={`/events/${event.id}`}>
               <div className="bg-[#141F36] border border-white/10 hover:border-[#D4A84F]/50 rounded-2xl overflow-hidden group card-hover h-full shadow-lg transition-all">
@@ -428,7 +433,7 @@ const MediaSection = () => {
           className="mb-12"
         />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {channels.map(({ icon: Icon, title, description, link, cta, color }) => (
             <a key={title} href={link} target="_blank" rel="noopener noreferrer">
               <Card hover className="p-5 h-full group">
@@ -517,22 +522,22 @@ const GiveSection = () => (
       <div className="w-16 h-16 rounded-full bg-accent-gradient mx-auto flex items-center justify-center mb-6">
         <Heart className="w-8 h-8 text-white" />
       </div>
-      <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-5">
+      <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-5">
         Partner with the Vision
       </h2>
-      <p className="text-white text-lg mb-8 leading-relaxed">
+      <p className="text-white text-base sm:text-lg mb-8 leading-relaxed">
         Your giving fuels the mission of RCN — reaching nations, training workers, and establishing the Kingdom of God in the earth.
       </p>
-      <div className="flex flex-wrap justify-center gap-4">
-        <Link to="/give" className="btn-primary text-base px-8 py-4">
+      <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
+        <Link to="/give" className="btn-primary w-full sm:w-auto text-base px-6 sm:px-8 py-3.5 sm:py-4">
           <Heart className="w-5 h-5" /> Give Today
         </Link>
-        <Link to="/about" className="btn-ghost border border-white/60 text-base px-8 py-4">
+        <Link to="/about" className="btn-ghost w-full sm:w-auto border border-white/60 text-base px-6 sm:px-8 py-3.5 sm:py-4">
           Learn More
         </Link>
       </div>
 
-      <div className="mt-10 grid grid-cols-3 gap-6 text-white text-center">
+      <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-white text-center">
         {[
           { label: 'Tithe & Offering', icon: '🙏' },
           { label: 'Building Fund', icon: '🏛️' },
@@ -580,7 +585,7 @@ const TestimonialsSection = () => {
           title="What the Community Says"
           className="mb-12"
         />
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((t) => (
             <Card key={t.name} className="p-6">
               <div className="flex gap-1 mb-4">

@@ -96,7 +96,7 @@ const ContactPage = () => {
     <PublicLayout>
       {/* ── 1. Page Hero Banner ── */}
       <div
-        className="relative pt-24 pb-20 md:pt-32 md:pb-28 bg-[#14213D] text-white overflow-hidden"
+        className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-32 md:pb-28 bg-[#14213D] text-white overflow-hidden"
         style={{
           backgroundImage: 'url(/community-bg.jpg)',
           backgroundSize: 'cover',
@@ -176,7 +176,7 @@ const ContactPage = () => {
                       <p>
                         <a
                           href="mailto:info@rcnlagos.org"
-                          className="hover:text-[#D4A84F] transition-colors focus:outline-none focus:underline"
+                          className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1 break-all hover:text-[#D4A84F] transition-colors focus:outline-none focus:underline"
                         >
                           info@rcnlagos.org
                         </a>
@@ -184,7 +184,7 @@ const ContactPage = () => {
                       <p>
                         <a
                           href="mailto:inforcnlagos@gmail.com"
-                          className="hover:text-[#D4A84F] transition-colors focus:outline-none focus:underline"
+                          className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1 break-all hover:text-[#D4A84F] transition-colors focus:outline-none focus:underline"
                         >
                           inforcnlagos@gmail.com
                         </a>
@@ -208,7 +208,7 @@ const ContactPage = () => {
                       <p>
                         <a
                           href="tel:+2348123456789"
-                          className="hover:text-[#D4A84F] transition-colors focus:outline-none focus:underline"
+                          className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1 hover:text-[#D4A84F] transition-colors focus:outline-none focus:underline"
                         >
                           +234 812 345 6789
                         </a>
@@ -216,7 +216,7 @@ const ContactPage = () => {
                       <p>
                         <a
                           href="tel:+2349012345678"
-                          className="hover:text-[#D4A84F] transition-colors focus:outline-none focus:underline"
+                          className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1 hover:text-[#D4A84F] transition-colors focus:outline-none focus:underline"
                         >
                           +234 901 234 5678
                         </a>
@@ -247,7 +247,7 @@ const ContactPage = () => {
 
             {/* ── Right Side: "Send us a Message" Form (7 cols) ── */}
             <div className="lg:col-span-7">
-              <div className="bg-white dark:bg-[#141F36] rounded-3xl border border-[rgba(20,33,61,0.08)] dark:border-white/10 p-6 sm:p-8 md:p-10 shadow-sm transition-all">
+              <div className="bg-white dark:bg-[#141F36] rounded-3xl border border-[rgba(20,33,61,0.08)] dark:border-white/10 p-5 sm:p-8 md:p-10 shadow-sm transition-all">
                 
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-[#14213D] dark:text-white mb-2">
                   Send us a Message
@@ -258,7 +258,7 @@ const ContactPage = () => {
 
                 {/* Optional pill showing department interest if prefilled */}
                 {deptParam && (
-                  <div className="mb-6 px-4 py-2.5 rounded-xl bg-[#D4A84F]/10 dark:bg-[#D4A84F]/15 border border-[#D4A84F]/30 flex items-center justify-between text-xs font-medium text-[#14213D] dark:text-[#FAF8F2]">
+                  <div className="mb-6 px-4 py-2.5 rounded-xl bg-[#D4A84F]/10 dark:bg-[#D4A84F]/15 border border-[#D4A84F]/30 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#14213D] dark:text-[#FAF8F2]">
                     <div className="flex items-center gap-2">
                       <Building2 className="w-4 h-4 text-[#D4A84F]" aria-hidden="true" />
                       <span>

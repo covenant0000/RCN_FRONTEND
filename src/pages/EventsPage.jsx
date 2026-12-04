@@ -62,10 +62,10 @@ const EventsPage = () => {
         bgImage="/conference-bg.jpg"
       />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-white dark:bg-[#0D1527]">
         <div className="container-custom">
           {/* Search & Filter */}
-          <div className="flex flex-col sm:flex-row gap-4 mb-10">
+          <div className="flex flex-col lg:flex-row gap-4 mb-10">
             <div className="relative flex-1">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
               <input
@@ -82,10 +82,10 @@ const EventsPage = () => {
                 <button
                   key={cat}
                   onClick={() => { setCategory(cat); setPage(1); }}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                  className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                     category === cat
                       ? 'bg-accent text-white shadow-sm'
-                      : 'bg-gray-100 text-gray-600 hover:bg-accent/10 hover:text-accent'
+                      : 'bg-gray-100 dark:bg-[#141F36] text-gray-600 dark:text-gray-300 hover:bg-accent/10 hover:text-accent'
                   }`}
                 >
                   {cat}
@@ -104,7 +104,7 @@ const EventsPage = () => {
             />
           ) : (
             <>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {result.data.map((event) => (
                   <Link key={event.id} to={`/events/${event.id}`}>
                     <Card hover className="group h-full flex flex-col">
@@ -129,11 +129,11 @@ const EventsPage = () => {
 
                       {/* Content */}
                       <div className="p-5 flex-1 flex flex-col">
-                        <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-accent transition-colors line-clamp-2 flex-1">
+                        <h3 className="font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-accent transition-colors line-clamp-2 flex-1">
                           {event.title}
                         </h3>
-                        <p className="text-sm text-gray-500 mb-4 line-clamp-2">{event.description}</p>
-                        <div className="space-y-2 text-xs text-gray-400 border-t border-gray-100 pt-3">
+                        <p className="text-sm text-gray-500 dark:text-gray-300 mb-4 line-clamp-2">{event.description}</p>
+                        <div className="space-y-2 text-xs text-gray-400 border-t border-gray-100 dark:border-white/10 pt-3">
                           <div className="flex items-center gap-2">
                             <Calendar className="w-3.5 h-3.5 text-accent flex-shrink-0" />
                             <span>{formatDate(event.startDate)}</span>

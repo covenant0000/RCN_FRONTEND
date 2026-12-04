@@ -15,21 +15,22 @@ const SermonsPage = () => {
 
       <section className="pt-8 pb-16 md:pb-24 bg-white dark:bg-transparent">
         <div className="container-custom">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {allSermons.map((sermon) => (
               <a
                 key={sermon.id}
                 href={sermon.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block group h-full focus:outline-none"
+                className="block group h-full focus:outline-none focus:ring-2 focus:ring-[#D4A84F] rounded-2xl"
               >
                 <Card hover className="h-full flex flex-col overflow-hidden">
-                  {/* Thumbnail with teal play button in bottom-right corner */}
-                  <div className="relative h-48 w-full bg-[#F0EDE5] dark:bg-[#141F36] overflow-hidden">
+                  {/* Thumbnail with play button in bottom-right corner */}
+                  <div className="relative aspect-video w-full bg-[#F0EDE5] dark:bg-[#141F36] overflow-hidden">
                     <img
                       src={sermon.thumbnailUrl}
                       alt={sermon.title}
+                      loading="lazy"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
                       }}
@@ -37,7 +38,7 @@ const SermonsPage = () => {
                     />
                     <div className="absolute inset-0 bg-primary/20 group-hover:bg-primary/10 transition-colors duration-300" />
                     <div className="absolute bottom-3 right-3">
-                      <div className="w-10 h-10 rounded-full bg-accent/90 flex items-center justify-center backdrop-blur-sm shadow-md group-hover:scale-110 transition-transform">
+                      <div className="w-11 h-11 rounded-full bg-accent/90 flex items-center justify-center backdrop-blur-sm shadow-md group-hover:scale-110 transition-transform">
                         <PlayCircle className="w-5 h-5 text-white" />
                       </div>
                     </div>

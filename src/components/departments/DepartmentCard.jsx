@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import {
   UserCheck,
   Sparkles,
@@ -38,8 +39,12 @@ const ICON_MAP = {
 
 const DepartmentCard = ({ department }) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const { isAuthenticated } = useAuth();
   const IconComponent = ICON_MAP[department.icon] || Users;
   const isLongDescription = (department.description?.length || 0) > 220;
+  const joinPath = isAuthenticated
+    ? `/join-department?dept=${encodeURIComponent(department.name)}`
+    : `/register?dept=${encodeURIComponent(department.name)}`;
 
   return (
     <div
@@ -59,7 +64,7 @@ const DepartmentCard = ({ department }) => {
               aria-expanded={isExpanded}
               aria-label={`${isExpanded ? 'Collapse' : 'Expand'} full description of ${department.name}`}
               title={isExpanded ? 'Show less' : 'Read full description'}
-              className="w-8 h-8 rounded-lg flex items-center justify-center border border-[rgba(20,33,61,0.1)] dark:border-white/10 text-gray-400 hover:text-[#D4A84F] hover:bg-[#D4A84F]/10 dark:hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-[#D4A84F]"
+              className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border border-[rgba(20,33,61,0.1)] dark:border-white/10 text-gray-400 hover:text-[#D4A84F] hover:bg-[#D4A84F]/10 dark:hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-[#D4A84F]"
             >
               {isExpanded ? (
                 <Minimize2 className="w-4 h-4" aria-hidden="true" />
@@ -86,7 +91,7 @@ const DepartmentCard = ({ department }) => {
               type="button"
               onClick={() => setIsExpanded((prev) => !prev)}
               aria-expanded={isExpanded}
-              className="mt-2 text-xs font-semibold text-[#D4A84F] hover:text-[#E0BA68] inline-flex items-center gap-1 focus:outline-none focus:underline cursor-pointer"
+              className="mt-2 min-h-[44px] sm:min-h-0 py-1.5 text-xs font-semibold text-[#D4A84F] hover:text-[#E0BA68] inline-flex items-center gap-1 focus:outline-none focus:underline cursor-pointer"
             >
               <span>{isExpanded ? 'Show less' : 'Read more'}</span>
               {isExpanded ? (
@@ -100,10 +105,10 @@ const DepartmentCard = ({ department }) => {
       </div>
 
       {/* Card Action Link */}
-      <div className="pt-5 mt-6 border-t border-[rgba(20,33,61,0.06)] dark:border-white/10">
+      <div className="pt-4 mt-5 border-t border-[rgba(20,33,61,0.06)] dark:border-white/10">
         <Link
-          to={`/contact?dept=${encodeURIComponent(department.name)}`}
-          className="text-xs font-bold uppercase tracking-widest text-[#D4A84F] hover:text-[#E0BA68] inline-flex items-center gap-1.5 transition-colors group/link focus:outline-none focus:ring-2 focus:ring-[#D4A84F] rounded py-1 px-1"
+          to={joinPath}
+          className="min-h-[44px] sm:min-h-0 text-xs font-bold uppercase tracking-widest text-[#D4A84F] hover:text-[#E0BA68] inline-flex items-center gap-1.5 transition-colors group/link focus:outline-none focus:ring-2 focus:ring-[#D4A84F] rounded py-2 px-1"
         >
           <span>Join Dept</span>
           <span

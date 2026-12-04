@@ -123,7 +123,7 @@ export const SectionHeader = ({
 
 export const PageHero = ({ title, subtitle, breadcrumb, bgImage }) => (
   <div
-    className="relative pt-20 pb-24 md:pb-32 bg-primary-gradient"
+    className="relative pt-24 pb-16 sm:pt-28 sm:pb-24 md:pb-28 bg-primary-gradient"
     style={bgImage ? {
       backgroundImage: `url(${bgImage})`,
       backgroundSize: 'cover',
@@ -134,7 +134,7 @@ export const PageHero = ({ title, subtitle, breadcrumb, bgImage }) => (
     <div className="relative container-custom text-center">
       {breadcrumb && (
         <nav className="mb-4" aria-label="Breadcrumb">
-          <ol className="flex items-center justify-center gap-2 text-sm text-white/60">
+          <ol className="flex flex-wrap items-center justify-center gap-2 text-sm text-white/60">
             {breadcrumb.map((crumb, i) => (
               <li key={i} className="flex items-center gap-2">
                 {i > 0 && <span>/</span>}
@@ -146,11 +146,11 @@ export const PageHero = ({ title, subtitle, breadcrumb, bgImage }) => (
           </ol>
         </nav>
       )}
-      <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+      <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
         {title}
       </h1>
       {subtitle && (
-        <p className="text-white/70 text-lg max-w-xl mx-auto">{subtitle}</p>
+        <p className="text-white/75 text-base sm:text-lg max-w-xl mx-auto">{subtitle}</p>
       )}
     </div>
   </div>
@@ -163,11 +163,11 @@ export const Pagination = ({ pagination, onPageChange }) => {
   const { page, totalPages } = pagination;
 
   return (
-    <div className="flex items-center justify-center gap-2 mt-8">
+    <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
       <button
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
-        className="px-4 py-2 rounded-xl text-sm font-medium border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-accent hover:text-accent disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+        className="min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-accent hover:text-accent disabled:opacity-40 disabled:cursor-not-allowed transition-all"
       >
         Previous
       </button>
@@ -187,7 +187,7 @@ export const Pagination = ({ pagination, onPageChange }) => {
               <button
                 key={item}
                 onClick={() => onPageChange(item)}
-                className={`w-9 h-9 rounded-xl text-sm font-medium transition-all ${
+                className={`min-w-[44px] min-h-[44px] rounded-xl text-sm font-medium transition-all ${
                   item === page
                     ? 'bg-accent text-white'
                     : 'border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-accent hover:text-accent'
@@ -202,7 +202,7 @@ export const Pagination = ({ pagination, onPageChange }) => {
       <button
         onClick={() => onPageChange(page + 1)}
         disabled={page >= totalPages}
-        className="px-4 py-2 rounded-xl text-sm font-medium border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-accent hover:text-accent disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+        className="min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-accent hover:text-accent disabled:opacity-40 disabled:cursor-not-allowed transition-all"
       >
         Next
       </button>

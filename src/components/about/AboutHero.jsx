@@ -33,7 +33,7 @@ const AboutHero = () => {
               </li>
             </ol>
           </nav>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-white">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white">
             About RCN
           </h1>
         </div>
@@ -44,7 +44,7 @@ const AboutHero = () => {
         className="section-padding bg-white dark:bg-[#0D1527] transition-colors"
         aria-labelledby="our-identity-heading"
       >
-        <div className="container-custom grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="container-custom grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           {/* Left: Existing Identity Text & Badges (preserved verbatim) */}
           <div>
             <p className="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3">
@@ -81,7 +81,7 @@ const AboutHero = () => {
           </div>
 
           {/* Right: 3-Photo Collage */}
-          <div className="grid grid-cols-2 gap-4 h-[340px] sm:h-[420px]">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 h-[280px] sm:h-[380px] lg:h-[420px]">
             <div className="rounded-2xl overflow-hidden row-span-2 shadow-xl border border-[rgba(20,33,61,0.08)] dark:border-white/10 bg-[#FAF8F2] dark:bg-[#141F36]">
               <img
                 src={about2}

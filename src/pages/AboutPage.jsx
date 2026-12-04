@@ -130,17 +130,17 @@ const AboutPage = () => (
         <p className="text-white/75 mb-8 leading-relaxed">
           Serve alongside believers or reach out to plan a visit with us.
         </p>
-        <div className="flex flex-wrap justify-center gap-4">
+        <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
           <Link
             to="/departments"
-            className="bg-[#D4A84F] text-[#14213D] hover:bg-[#E0BA68] px-7 py-3.5 rounded-full font-semibold text-sm inline-flex items-center gap-2 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D4A84F]"
+            className="w-full sm:w-auto min-h-[44px] bg-[#D4A84F] text-[#14213D] hover:bg-[#E0BA68] px-7 py-3.5 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D4A84F]"
           >
             <span>Join a Department</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
           <Link
             to="/contact"
-            className="btn-ghost border border-white/30 text-white hover:border-[#D4A84F] hover:text-[#D4A84F] px-7 py-3.5 rounded-full font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-white"
+            className="w-full sm:w-auto min-h-[44px] btn-ghost border border-white/30 text-white hover:border-[#D4A84F] hover:text-[#D4A84F] px-7 py-3.5 rounded-full font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-white"
           >
             Visit Us
           </Link>

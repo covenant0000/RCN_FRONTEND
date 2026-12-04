@@ -34,7 +34,7 @@ const Footer = () => {
             </Link>
             <Link
               to="/give"
-              className="bg-[#D4A84F] text-[#14213D] hover:bg-[#E0BA68] px-6 py-3 rounded-full font-semibold text-sm inline-flex items-center gap-2 shadow-sm transition-colors"
+              className="bg-[#D4A84F] text-[#14213D] hover:bg-[#E0BA68] min-h-[44px] px-6 py-3 rounded-full font-semibold text-sm inline-flex items-center gap-2 shadow-sm transition-colors"
             >
               <Heart className="w-4 h-4 fill-current" /> Give Today
             </Link>
@@ -59,13 +59,13 @@ const Footer = () => {
             <p className="text-[#252525] dark:text-white/80 text-[15px] leading-relaxed mb-5">
               An interdenominational international ministry with the mandate of restoring apostolic order and Christianity as seen in the days of the first apostles.
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href={socialLinks.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-9 h-9 rounded-full bg-white dark:bg-[#141F36] border border-[#14213D]/10 dark:border-white/10 shadow-sm text-[#1877F2] hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white flex items-center justify-center transition-colors duration-200"
+                className="w-11 h-11 rounded-full bg-white dark:bg-[#141F36] border border-[#14213D]/10 dark:border-white/10 shadow-sm text-[#1877F2] hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white flex items-center justify-center transition-colors duration-200"
               >
                 <FaFacebookF className="w-4 h-4" />
               </a>
@@ -74,7 +74,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-9 h-9 rounded-full bg-white dark:bg-[#141F36] border border-[#14213D]/10 dark:border-white/10 shadow-sm text-[#E4405F] hover:bg-[#E4405F] hover:border-[#E4405F] hover:text-white flex items-center justify-center transition-colors duration-200"
+                className="w-11 h-11 rounded-full bg-white dark:bg-[#141F36] border border-[#14213D]/10 dark:border-white/10 shadow-sm text-[#E4405F] hover:bg-[#E4405F] hover:border-[#E4405F] hover:text-white flex items-center justify-center transition-colors duration-200"
               >
                 <FaInstagram className="w-4 h-4" />
               </a>
@@ -83,7 +83,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="w-9 h-9 rounded-full bg-white dark:bg-[#141F36] border border-[#14213D]/10 dark:border-white/10 shadow-sm text-[#FF0000] hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white flex items-center justify-center transition-colors duration-200"
+                className="w-11 h-11 rounded-full bg-white dark:bg-[#141F36] border border-[#14213D]/10 dark:border-white/10 shadow-sm text-[#FF0000] hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white flex items-center justify-center transition-colors duration-200"
               >
                 <FaYoutube className="w-4 h-4" />
               </a>
@@ -92,7 +92,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (Twitter)"
-                className="w-9 h-9 rounded-full bg-white dark:bg-[#141F36] border border-[#14213D]/10 dark:border-white/10 shadow-sm text-[#000000] dark:text-white hover:bg-[#000000] dark:hover:bg-white hover:border-[#000000] dark:hover:border-white hover:text-white dark:hover:text-[#000000] flex items-center justify-center transition-colors duration-200"
+                className="w-11 h-11 rounded-full bg-white dark:bg-[#141F36] border border-[#14213D]/10 dark:border-white/10 shadow-sm text-[#000000] dark:text-white hover:bg-[#000000] dark:hover:bg-white hover:border-[#000000] dark:hover:border-white hover:text-white dark:hover:text-[#000000] flex items-center justify-center transition-colors duration-200"
               >
                 <FaXTwitter className="w-4 h-4" />
               </a>
@@ -105,7 +105,7 @@ const Footer = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-[#D4A84F]" />
               Quick Links
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               {[
                 { label: 'About RCN', path: '/about' },
                 { label: 'Our Sermons', path: '/sermons' },
@@ -117,9 +117,9 @@ const Footer = () => {
                 <li key={link.label}>
                   <Link
                     to={link.path}
-                    className="flex items-center gap-2 text-[15px] text-[#252525] dark:text-white/80 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors group"
+                    className="flex items-center gap-2 min-h-[44px] sm:min-h-0 py-1.5 text-[15px] text-[#252525] dark:text-white/80 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors group"
                   >
-                    <ChevronRight className="w-3.5 h-3.5 text-[#D4A84F] group-hover:translate-x-1 transition-transform" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#D4A84F] group-hover:translate-x-1 transition-transform shrink-0" />
                     {link.label}
                   </Link>
                 </li>
@@ -133,7 +133,7 @@ const Footer = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-[#D4A84F]" />
               E-Church
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               {[
                 { label: 'Prayer Request', path: '/prayer' },
                 { label: 'Share Testimony', path: '/testimony' },
@@ -144,9 +144,9 @@ const Footer = () => {
                 <li key={link.label}>
                   <Link
                     to={link.path}
-                    className="flex items-center gap-2 text-[15px] text-[#252525] dark:text-white/80 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors group"
+                    className="flex items-center gap-2 min-h-[44px] sm:min-h-0 py-1.5 text-[15px] text-[#252525] dark:text-white/80 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors group"
                   >
-                    <ChevronRight className="w-3.5 h-3.5 text-[#D4A84F] group-hover:translate-x-1 transition-transform" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#D4A84F] group-hover:translate-x-1 transition-transform shrink-0" />
                     {link.label}
                   </Link>
                 </li>
@@ -180,7 +180,7 @@ const Footer = () => {
                 <Mail className="w-4 h-4 text-[#D4A84F] flex-shrink-0" />
                 <a
                   href="mailto:info@rcnglobal.org"
-                  className="text-[15px] text-[#252525] dark:text-white/80 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors"
+                  className="text-[15px] text-[#252525] dark:text-white/80 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors break-all"
                 >
                   info@rcnglobal.org
                 </a>
@@ -192,20 +192,20 @@ const Footer = () => {
 
       {/* Bottom Bar */}
       <div className="border-t border-[#14213D]/10 dark:border-white/10 py-5">
-        <div className="container-custom flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
-          <p className="text-[15px] text-[#6B7280] dark:text-white/60">
+        <div className="container-custom flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-center sm:text-left">
+          <p className="text-sm sm:text-[15px] text-[#6B7280] dark:text-white/60">
             © {currentYear} Remnant Christian Network. All rights reserved.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/privacy"
-              className="text-[15px] text-[#6B7280] dark:text-white/60 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors"
+              className="inline-flex items-center min-h-[44px] sm:min-h-0 text-sm sm:text-[15px] text-[#6B7280] dark:text-white/60 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               to="/terms"
-              className="text-[15px] text-[#6B7280] dark:text-white/60 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors"
+              className="inline-flex items-center min-h-[44px] sm:min-h-0 text-sm sm:text-[15px] text-[#6B7280] dark:text-white/60 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors"
             >
               Terms of Use
             </Link>

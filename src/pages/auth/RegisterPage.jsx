@@ -77,7 +77,7 @@ const RegisterPage = () => {
   /* ── success screen ── */
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-[#0D1527] p-6">
+      <div className="min-h-dvh flex items-center justify-center bg-gray-50 dark:bg-[#0D1527] p-4 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="max-w-md w-full text-center">
           <div className="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-6">
             <CheckCircle2 className="w-10 h-10 text-green-500" />
@@ -99,7 +99,7 @@ const RegisterPage = () => {
   }
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 bg-gray-50 dark:bg-[#0D1527]">
+    <div className="min-h-dvh overflow-x-clip grid lg:grid-cols-2 bg-gray-50 dark:bg-[#0D1527]">
       {/* ── Left panel ── */}
       <div className="hidden lg:flex flex-col justify-between p-12 relative overflow-hidden">
         {/* Background photo */}
@@ -135,21 +135,21 @@ const RegisterPage = () => {
       </div>
 
       {/* ── Right panel ── */}
-      <div className="flex flex-col items-center justify-center px-6 py-12 md:px-12 overflow-y-auto">
+      <div className="flex flex-col items-center justify-center px-4 sm:px-6 py-8 sm:py-12 md:px-12 pb-[max(2rem,env(safe-area-inset-bottom))] overflow-y-auto">
         <div className="w-full max-w-lg">
 
           {/* mobile logo */}
-          <div className="flex items-center gap-3 mb-8 lg:hidden">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-accent-gradient flex items-center justify-center shadow-lg">
+          <div className="flex items-center gap-3 mb-6 sm:mb-8 lg:hidden">
+            <Link to="/" className="flex items-center gap-3 min-h-[44px]">
+              <div className="w-9 h-9 rounded-full bg-accent-gradient flex items-center justify-center shadow-lg shrink-0">
                 <span className="text-white font-bold text-xs">RCN</span>
               </div>
               <span className="font-semibold text-primary dark:text-white text-sm">Remnant Christian Network</span>
             </Link>
           </div>
 
-          <h1 className="font-display text-3xl font-bold text-primary dark:text-white mb-1">Create Account</h1>
-          <p className="text-gray-500 dark:text-gray-400 text-sm mb-8">Fill in your details to join our community</p>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-primary dark:text-white mb-1">Create Account</h1>
+          <p className="text-gray-500 dark:text-gray-400 text-sm mb-6 sm:mb-8">Fill in your details to join our community</p>
 
           {apiError && (
             <Alert type="error" className="mb-5">
@@ -160,7 +160,7 @@ const RegisterPage = () => {
 
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             {/* name row */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">First Name <span className="text-red-500">*</span></label>
                 <input id="firstName" name="firstName" value={values.firstName} onChange={handleChange} placeholder="John"
@@ -184,7 +184,7 @@ const RegisterPage = () => {
             </div>
 
             {/* phone + gender */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Phone Number</label>
                 <input id="phone" name="phone" type="tel" value={values.phone} onChange={handleChange} placeholder="+234 800 000 0000"
@@ -208,7 +208,8 @@ const RegisterPage = () => {
                   value={values.password} onChange={handleChange} placeholder="Min 8 chars, 1 uppercase, 1 number"
                   className={`input-base pr-11 dark:bg-[#141F36] dark:border-white/10 dark:text-white placeholder:text-[#6B7280] dark:placeholder:text-[#6B7280] ${errors.password ? 'border-red-300 dark:border-red-500/50' : ''}`} />
                 <button type="button" onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
@@ -225,8 +226,8 @@ const RegisterPage = () => {
             </div>
 
             {/* terms */}
-            <label className="flex items-start gap-3 text-sm text-[#6B7280] dark:text-[#D1D5DB] cursor-pointer">
-              <input type="checkbox" required className="mt-0.5 rounded text-[#14213D] dark:text-[#D4A84F] focus:ring-[#D4A84F] flex-shrink-0" />
+            <label className="flex items-start gap-3 min-h-[44px] py-1 text-sm text-[#6B7280] dark:text-[#D1D5DB] cursor-pointer">
+              <input type="checkbox" required className="w-5 h-5 mt-0.5 rounded text-[#14213D] dark:text-[#D4A84F] focus:ring-[#D4A84F] flex-shrink-0" />
               <span>
                 I agree to the{' '}
                 <Link to="/terms" className="text-[#14213D] dark:text-[#D4A84F] font-semibold hover:underline">Terms of Use</Link>{' '}
@@ -239,7 +240,7 @@ const RegisterPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 text-base font-semibold rounded-full flex items-center justify-center gap-2 transition-all bg-[#14213D] text-white hover:bg-[#1d2f55] dark:bg-[#D4A84F] dark:text-[#14213D] dark:hover:bg-[#E0BA68] disabled:opacity-60 disabled:cursor-not-allowed shadow-sm"
+              className="w-full min-h-[44px] py-3.5 text-base font-semibold rounded-full flex items-center justify-center gap-2 transition-all bg-[#14213D] text-white hover:bg-[#1d2f55] dark:bg-[#D4A84F] dark:text-[#14213D] dark:hover:bg-[#E0BA68] disabled:opacity-60 disabled:cursor-not-allowed shadow-sm"
               id="register-submit"
             >
               {loading

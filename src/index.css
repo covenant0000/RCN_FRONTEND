@@ -81,12 +81,25 @@ html.dark {
     box-sizing: border-box;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-bg-main);
     color: var(--color-text-body);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 
   html.dark {
@@ -343,11 +356,18 @@ html.dark .bg-primary-gradient {
 }
 
 .section-padding {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
 }
 
 @media (min-width: 768px) {
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
   .section-padding {
     padding-top: 6rem;
     padding-bottom: 6rem;
@@ -355,34 +375,48 @@ html.dark .bg-primary-gradient {
 }
 
 .container-custom {
+  width: 100%;
   max-width: 80rem;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
 }
 
 @media (min-width: 640px) {
-  .container-custom { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .container-custom {
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
 }
 
 @media (min-width: 1024px) {
-  .container-custom { padding-left: 2rem; padding-right: 2rem; }
+  .container-custom {
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+  }
 }
 
 /* ─── Forms & Inputs ─────────────────────────────────────────────────────── */
 
 .input-base {
   width: 100%;
+  min-height: 44px;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-input);
   border: 1px solid var(--color-border);
   background: var(--color-bg-card);
   color: var(--color-text-body);
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.5;
   transition: all 0.2s ease;
   outline: none;
+}
+
+@media (min-width: 768px) {
+  .input-base {
+    font-size: 0.875rem;
+  }
 }
 
 .input-base::placeholder {
@@ -402,6 +436,7 @@ html.dark .bg-primary-gradient {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-btn);
   background-color: var(--color-primary);
@@ -452,6 +487,7 @@ html.dark .btn-primary:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-btn);
   font-weight: 600;
@@ -484,6 +520,7 @@ html.dark .btn-primary:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-btn);
   font-weight: 600;
@@ -519,6 +556,7 @@ html.dark .btn-outline:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-btn);
   font-weight: 600;
@@ -545,6 +583,7 @@ html.dark .btn-outline:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-btn);
   color: #FFFFFF;

@@ -5,6 +5,7 @@ import {
   Flame, Bell, ArrowRight, ShieldCheck, CheckCircle2, Clock, Building2
 } from 'lucide-react';
 import { mockDepartments } from '../../services/mock/mockData';
+import { DEPARTMENTS } from '../../constants/departments';
 import { getDepartmentStorageKey, DEPARTMENT_ICONS } from '../../pages/DepartmentsPage';
 
 export const MemberWorkerDashboardView = ({
@@ -24,8 +25,8 @@ export const MemberWorkerDashboardView = ({
     r.workers?.some((w) => w.profile?.firstName === firstName || w.id === user?.id)
   );
 
-  // Read joined departments using the shared storage key logic
-  const [joinedDeptIds, setJoinedDeptIds] = useState(() => {
+  // Read joined / requested departments using the shared storage key logic
+  const [savedDeptEntries, setSavedDeptEntries] = useState(() => {
     try {
       const storageKey = getDepartmentStorageKey(user?.id);
       const saved = localStorage.getItem(storageKey);
@@ -39,13 +40,40 @@ export const MemberWorkerDashboardView = ({
     try {
       const storageKey = getDepartmentStorageKey(user?.id);
       const saved = localStorage.getItem(storageKey);
-      setJoinedDeptIds(saved ? JSON.parse(saved) : []);
+      setSavedDeptEntries(saved ? JSON.parse(saved) : []);
     } catch {
-      setJoinedDeptIds([]);
+      setSavedDeptEntries([]);
     }
   }, [user?.id]);
 
-  const myDepartments = mockDepartments.filter((d) => joinedDeptIds.includes(d.id));
+  const myDepartments = (Array.isArray(savedDeptEntries) ? savedDeptEntries : [])
+    .map((entry) => {
+      if (typeof entry === 'string') {
+        const match =
+          DEPARTMENTS.find((d) => d.id === entry || d.name === entry) ||
+          mockDepartments.find((d) => d.id === entry);
+        return match ? { ...match, status: null } : null;
+      }
+      if (entry && typeof entry === 'object') {
+        const match =
+          DEPARTMENTS.find(
+            (d) =>
+              d.id === entry.id ||
+              d.id === entry.departmentId ||
+              d.name.toLowerCase() === (entry.name || entry.departmentName || '').toLowerCase()
+          ) || mockDepartments.find((d) => d.id === entry.id);
+
+        return {
+          ...(match || {}),
+          id: entry.id || match?.id || entry.name,
+          name: entry.name || entry.departmentName || match?.name,
+          description: match?.description || 'Ministry Department',
+          status: entry.status || 'Pending',
+        };
+      }
+      return null;
+    })
+    .filter(Boolean);
 
   return (
     <div className="space-y-8 animate-fade-in">
@@ -158,7 +186,14 @@ export const MemberWorkerDashboardView = ({
                         </p>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" />
+                    <div className="flex items-center gap-2 shrink-0">
+                      {dept.status === 'Pending' && (
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400">
+                          Pending
+                        </span>
+                      )}
+                      <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" />
+                    </div>
                   </Link>
                 );
               })}
