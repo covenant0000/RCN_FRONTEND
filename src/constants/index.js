@@ -112,3 +112,16 @@ export const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/rcnglobal',
   telegram: 'https://t.me/rcnglobal',
 };
+
+// Church service schedule — the ONE place to edit service timing.
+// Time is expressed in Africa/Lagos (WAT, UTC+1, no daylight saving)
+// so the countdown is correct regardless of the member's device time zone.
+export const SERVICE_SCHEDULE = {
+  timeZone: 'Africa/Lagos',
+  utcOffsetMinutes: 60,      // WAT = UTC+1
+  dayOfWeek: 0,              // 0 = Sunday
+  hour: 15,                  // 3:00 PM
+  minute: 0,
+  durationMinutes: 120,      // "Service in progress" window after start
+  label: 'Sunday 3:00 PM',
+};

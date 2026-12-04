@@ -31,6 +31,12 @@ import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
 import DashboardLayout from './layouts/DashboardLayout';
 import DashboardHome from './pages/dashboard/DashboardHome';
 import ProfilePage from './pages/dashboard/ProfilePage';
+import MyDepartmentsPage from './pages/dashboard/my/MyDepartmentsPage';
+import MyEventsPage from './pages/dashboard/my/MyEventsPage';
+import MySermonsPage from './pages/dashboard/my/MySermonsPage';
+import MyGivingPage from './pages/dashboard/my/MyGivingPage';
+import MyPrayerRequestsPage from './pages/dashboard/my/MyPrayerRequestsPage';
+import MyAnnouncementsPage from './pages/dashboard/my/MyAnnouncementsPage';
 import MembersPage from './pages/dashboard/MembersPage';
 import AttendancePage from './pages/dashboard/AttendancePage';
 import FirstTimersPage from './pages/dashboard/FirstTimersPage';
@@ -104,6 +110,14 @@ function App() {
 
               {/* Profile — all roles */}
               <Route path="profile" element={<ProfilePage />} />
+
+              {/* Member area — all roles (workers are members too) */}
+              <Route path="my/departments" element={<MyDepartmentsPage />} />
+              <Route path="my/events" element={<MyEventsPage />} />
+              <Route path="my/sermons" element={<MySermonsPage />} />
+              <Route path="my/giving" element={<MyGivingPage />} />
+              <Route path="my/prayer-requests" element={<MyPrayerRequestsPage />} />
+              <Route path="my/announcements" element={<MyAnnouncementsPage />} />
 
               {/* Worker+ routes */}
               <Route

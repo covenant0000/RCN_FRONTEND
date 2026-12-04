@@ -112,7 +112,7 @@ const DashboardHome = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-100 dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20">
+            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-accent/10 text-primary dark:text-accent border border-accent/20 dark:border-accent/30">
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
               {role.replace('_', ' ')} PORTAL
             </span>

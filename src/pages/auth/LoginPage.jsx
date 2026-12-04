@@ -40,8 +40,8 @@ const LoginPage = () => {
       if (returnPath) {
         navigate(returnPath, { replace: true });
       } else {
-        const adminRoles = ['ADMIN', 'SUPER_ADMIN', 'PASTOR', 'DEPARTMENT_HEAD', 'WORKER'];
-        navigate(adminRoles.includes(user.role) ? '/dashboard' : '/dashboard/profile', { replace: true });
+        // Every role now lands on the dashboard — members see the member view
+        navigate('/dashboard', { replace: true });
       }
     } catch (err) {
       setApiError(err.response?.data?.message || 'Invalid email or password. Please try again.');
