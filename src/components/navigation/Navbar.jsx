@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
-  Menu, X, ChevronDown, LogIn, LogOut, User, LayoutDashboard,
+  Menu, X, ChevronDown, ChevronRight, LogIn, LogOut, User, LayoutDashboard,
   Sun, Moon, Home, Church, BookOpen, CalendarDays, HeartHandshake
 } from 'lucide-react';
 import rcnLogo from '../../assets/images/rcn-logo.png';
@@ -20,13 +20,14 @@ const NAV_ICONS = {
 };
 
 // Links that should show ICON ONLY on desktop (no text label)
-const ICON_ONLY_LABELS = new Set(['Home', 'About', 'Events', 'Give']);
+const ICON_ONLY_LABELS = new Set(['Home', 'About', 'Give']);
 
 const Navbar = () => {
   const { pathname } = useLocation();
   const [menuState, setMenuState] = useState({ open: false, path: pathname });
   const [scrolled, setScrolled] = useState(false);
   const [dropdownState, setDropdownState] = useState({ label: null, path: pathname });
+  const [submenuState, setSubmenuState] = useState({ label: null, path: pathname });
   const { isAuthenticated, user, logout } = useAuth();
   const { isDark } = useTheme();
   const navigate = useNavigate();
@@ -45,6 +46,13 @@ const Navbar = () => {
       path: pathname,
     }));
 
+  const activeSubmenu = submenuState.path === pathname ? submenuState.label : null;
+  const setActiveSubmenu = (next) =>
+    setSubmenuState((prev) => ({
+      label: typeof next === 'function' ? next(prev.path === pathname ? prev.label : null) : next,
+      path: pathname,
+    }));
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
@@ -53,16 +61,18 @@ const Navbar = () => {
 
   const navRef = useRef(null);
 
-  // Close the open dropdown or mobile menu when clicking outside the navbar or pressing Escape
+  // Close open dropdown, submenu, or mobile menu on outside click or Escape
   useEffect(() => {
-    if (activeDropdown === null && !isOpen) return;
+    if (activeDropdown === null && activeSubmenu === null && !isOpen) return;
     const handleClickOutside = (e) => {
       if (navRef.current && !navRef.current.contains(e.target)) {
         setDropdownState({ label: null, path: pathname });
+        setSubmenuState({ label: null, path: pathname });
       }
     };
     const handleEscape = (e) => {
       if (e.key === 'Escape') {
+        setSubmenuState({ label: null, path: pathname });
         setDropdownState({ label: null, path: pathname });
         setMenuState({ open: false, path: pathname });
       }
@@ -73,7 +83,7 @@ const Navbar = () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, [activeDropdown, isOpen, pathname]);
+  }, [activeDropdown, activeSubmenu, isOpen, pathname]);
 
   const handleLogout = async () => {
     await logout();
@@ -81,7 +91,23 @@ const Navbar = () => {
   };
 
   const toggleDropdown = (label) => {
+    setSubmenuState({ label: null, path: pathname });
     setActiveDropdown((prev) => (prev === label ? null : label));
+  };
+
+  const handleMenuArrowNav = (e, selector) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    const container = e.currentTarget.closest('[role="menu"]');
+    if (!container) return;
+    const items = Array.from(container.querySelectorAll(selector));
+    if (items.length === 0) return;
+    const idx = items.indexOf(e.currentTarget);
+    const nextIdx =
+      e.key === 'ArrowDown'
+        ? (idx + 1) % items.length
+        : (idx - 1 + items.length) % items.length;
+    items[nextIdx]?.focus();
   };
 
   return (
@@ -111,6 +137,16 @@ const Navbar = () => {
                   <button
                     type="button"
                     onClick={() => toggleDropdown(item.label)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        setActiveDropdown(item.label);
+                        const menu = e.currentTarget.nextElementSibling;
+                        requestAnimationFrame(() => {
+                          menu?.querySelector('[data-menu-item="top"]')?.focus();
+                        });
+                      }
+                    }}
                     aria-haspopup="menu"
                     aria-expanded={activeDropdown === item.label}
                     className="flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3 py-2 min-h-[44px] whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 text-[#14213D] dark:text-white/85 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] hover:bg-[#D4A84F]/10 dark:hover:bg-white/5"
@@ -126,19 +162,117 @@ const Navbar = () => {
 
                   {/* Dropdown */}
                   <div
-                    className={`absolute top-full left-0 mt-1 w-56 bg-[#FAF8F2] dark:bg-[#14213D] rounded-xl shadow-2xl border border-[#D4A84F]/30 dark:border-white/10 overflow-hidden transition-all duration-200 ${
+                    role="menu"
+                    aria-label={item.label}
+                    className={`absolute top-full left-0 mt-1 w-60 bg-[#FAF8F2] dark:bg-[#14213D] rounded-xl shadow-2xl border border-[#D4A84F]/30 dark:border-white/10 py-1 transition-all duration-200 ${
                       activeDropdown === item.label
                         ? 'opacity-100 translate-y-0 pointer-events-auto'
                         : 'opacity-0 -translate-y-2 pointer-events-none'
                     }`}
                   >
                     {item.children.map((child) =>
-                      child.external ? (
+                      child.children ? (
+                        <div
+                          key={child.label}
+                          className="relative"
+                          onMouseEnter={() => setActiveSubmenu(child.label)}
+                          onMouseLeave={() => setActiveSubmenu(null)}
+                        >
+                          <div className="flex items-center justify-between text-sm text-[#14213D] dark:text-white/85 hover:bg-[#D4A84F]/10 dark:hover:bg-white/5 transition-colors">
+                            <Link
+                              to={child.path}
+                              role="menuitem"
+                              data-menu-item="top"
+                              aria-haspopup="menu"
+                              aria-expanded={activeSubmenu === child.label}
+                              onClick={() => {
+                                setActiveDropdown(null);
+                                setActiveSubmenu(null);
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === 'ArrowRight') {
+                                  e.preventDefault();
+                                  setActiveSubmenu(child.label);
+                                  const wrapper = e.currentTarget.closest('.relative');
+                                  requestAnimationFrame(() => {
+                                    wrapper?.querySelector('[data-menu-item="sub"]')?.focus();
+                                  });
+                                } else {
+                                  handleMenuArrowNav(e, '[data-menu-item="top"]');
+                                }
+                              }}
+                              className="flex-1 flex items-center min-h-[44px] px-4 py-2.5 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors"
+                            >
+                              {child.label}
+                            </Link>
+                            <button
+                              type="button"
+                              aria-label={`Open ${child.label} submenu`}
+                              aria-expanded={activeSubmenu === child.label}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setActiveSubmenu((prev) =>
+                                  prev === child.label ? null : child.label
+                                );
+                              }}
+                              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#14213D] dark:text-white/75 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] transition-colors cursor-pointer"
+                            >
+                              <ChevronRight
+                                className={`w-4 h-4 transition-transform duration-200 ${
+                                  activeSubmenu === child.label ? 'text-[#D4A84F] translate-x-0.5' : ''
+                                }`}
+                              />
+                            </button>
+                          </div>
+
+                          {/* Nested Submenu Flyout */}
+                          <div
+                            role="menu"
+                            aria-label={child.label}
+                            className={`absolute left-full top-0 ml-1 w-56 bg-[#FAF8F2] dark:bg-[#14213D] rounded-xl shadow-2xl border border-[#D4A84F]/30 dark:border-white/10 py-1 transition-all duration-200 ${
+                              activeSubmenu === child.label
+                                ? 'opacity-100 translate-x-0 pointer-events-auto'
+                                : 'opacity-0 -translate-x-1 pointer-events-none'
+                            }`}
+                          >
+                            {child.children.map((sub) => (
+                              <Link
+                                key={sub.path}
+                                to={sub.path}
+                                role="menuitem"
+                                data-menu-item="sub"
+                                onClick={() => {
+                                  setActiveDropdown(null);
+                                  setActiveSubmenu(null);
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'ArrowLeft') {
+                                    e.preventDefault();
+                                    const parentLink = e.currentTarget
+                                      .closest('.relative')
+                                      ?.querySelector('[data-menu-item="top"]');
+                                    setActiveSubmenu(null);
+                                    parentLink?.focus();
+                                  } else {
+                                    handleMenuArrowNav(e, '[data-menu-item="sub"]');
+                                  }
+                                }}
+                                className="flex items-center min-h-[44px] px-4 py-2.5 text-sm text-[#14213D] dark:text-white/85 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] hover:bg-[#D4A84F]/10 dark:hover:bg-white/5 transition-colors"
+                              >
+                                {sub.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ) : child.external ? (
                         <a
                           key={child.label}
                           href={child.path}
                           target="_blank"
                           rel="noopener noreferrer"
+                          role="menuitem"
+                          data-menu-item="top"
+                          onKeyDown={(e) => handleMenuArrowNav(e, '[data-menu-item="top"]')}
                           onClick={() => setActiveDropdown(null)}
                           className="flex items-center min-h-[44px] px-4 py-2.5 text-sm text-[#14213D] dark:text-white/85 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] hover:bg-[#D4A84F]/10 dark:hover:bg-white/5 transition-colors"
                         >
@@ -148,6 +282,9 @@ const Navbar = () => {
                         <Link
                           key={child.label}
                           to={child.path}
+                          role="menuitem"
+                          data-menu-item="top"
+                          onKeyDown={(e) => handleMenuArrowNav(e, '[data-menu-item="top"]')}
                           className="flex items-center min-h-[44px] px-4 py-2.5 text-sm text-[#14213D] dark:text-white/85 hover:text-[#D4A84F] dark:hover:text-[#D4A84F] hover:bg-[#D4A84F]/10 dark:hover:bg-white/5 transition-colors"
                           onClick={() => setActiveDropdown(null)}
                         >
@@ -280,7 +417,51 @@ const Navbar = () => {
                 {activeDropdown === item.label && (
                   <div className="ml-4 mt-1 space-y-1 border-l-2 border-[#D4A84F]/30 pl-3">
                     {item.children.map((child) =>
-                      child.external ? (
+                      child.children ? (
+                        <div key={child.label}>
+                          <div className="flex items-center justify-between rounded-lg">
+                            <Link
+                              to={child.path}
+                              className="flex-1 flex items-center min-h-[44px] px-3 py-2 text-sm text-gray-600 dark:text-white/75 hover:text-[#D4A84F] rounded-lg transition-colors"
+                              onClick={() => setIsOpen(false)}
+                            >
+                              {child.label}
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setActiveSubmenu((prev) =>
+                                  prev === child.label ? null : child.label
+                                )
+                              }
+                              aria-expanded={activeSubmenu === child.label}
+                              aria-label={`Toggle ${child.label} conferences`}
+                              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-600 dark:text-white/75 hover:text-[#D4A84F] rounded-lg transition-colors cursor-pointer"
+                            >
+                              <ChevronDown
+                                className={`w-4 h-4 transition-transform ${
+                                  activeSubmenu === child.label ? 'rotate-180 text-[#D4A84F]' : ''
+                                }`}
+                              />
+                            </button>
+                          </div>
+
+                          {activeSubmenu === child.label && (
+                            <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#D4A84F]/30 pl-3">
+                              {child.children.map((sub) => (
+                                <Link
+                                  key={sub.path}
+                                  to={sub.path}
+                                  className="flex items-center min-h-[44px] px-3 py-2 text-sm text-gray-600 dark:text-white/75 hover:text-[#D4A84F] rounded-lg transition-colors"
+                                  onClick={() => setIsOpen(false)}
+                                >
+                                  {sub.label}
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ) : child.external ? (
                         <a
                           key={child.label}
                           href={child.path}

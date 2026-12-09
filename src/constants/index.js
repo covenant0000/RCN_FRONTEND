@@ -1,3 +1,5 @@
+import { CONFERENCES } from './conferences';
+
 // API Configuration
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
 export const APP_NAME = 'Remnant Christian Network';
@@ -46,7 +48,6 @@ export const NAV_ITEMS = [
     label: 'Resources',
     path: '#',
     children: [
-      { label: "Dr. Arome's Titles", path: '/resources/books' },
       { label: 'RCN Centers', path: '/resources/centers' },
       { label: 'Adullam Seminary', path: 'https://www.adullam.ng', external: true },
     ],
@@ -65,12 +66,18 @@ export const NAV_ITEMS = [
     label: 'Events',
     path: '#',
     children: [
-      { label: 'RCN Global Conference', path: '/conferences/iec' },
+      {
+        label: 'RCN Global Conference',
+        path: '/conferences',
+        children: CONFERENCES.map((conf) => ({
+          label: conf.name,
+          path: `/conferences/${conf.slug}`,
+        })),
+      },
       { label: 'RCN Anambra Events', path: '/events' },
     ],
   },
   { label: 'Sermons', path: '/sermons' },
-  { label: 'Events', path: '/events' },
   { label: 'Give', path: '/give' },
 ];
 

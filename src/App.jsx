@@ -11,6 +11,8 @@ import SermonsPage from './pages/SermonsPage';
 import SermonDetailPage from './pages/SermonDetailPage';
 import EventsPage from './pages/EventsPage';
 import EventDetailPage from './pages/EventDetailPage';
+import ConferencesPage from './pages/ConferencesPage';
+import ConferenceDetailPage from './pages/ConferenceDetailPage';
 import AnnouncementsPage from './pages/AnnouncementsPage';
 import GivePage from './pages/GivePage';
 import PrayerPage from './pages/PrayerPage';
@@ -80,12 +82,9 @@ function App() {
             <Route path="/join-department" element={<JoinDepartmentPage />} />
             <Route path="/contact" element={<ContactPage />} />
 
-            {/* Conference sub-pages (reuse Events) */}
-            <Route path="/conferences/iec" element={<EventsPage />} />
-            <Route path="/conferences/eaglets" element={<EventsPage />} />
-            <Route path="/conferences/lioness" element={<EventsPage />} />
-            <Route path="/conferences/ministers" element={<EventsPage />} />
-            <Route path="/conferences/fog" element={<EventsPage />} />
+            {/* Global Conference routes */}
+            <Route path="/conferences" element={<ConferencesPage />} />
+            <Route path="/conferences/:slug" element={<ConferenceDetailPage />} />
 
             {/* Resource sub-pages */}
             <Route path="/resources/books" element={<AboutPage />} />
