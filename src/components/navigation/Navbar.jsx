@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   Menu, X, ChevronDown, LogIn, LogOut, User, LayoutDashboard,
   Sun, Moon, Home, Church, BookOpen, CalendarDays, HeartHandshake
@@ -23,12 +23,27 @@ const NAV_ICONS = {
 const ICON_ONLY_LABELS = new Set(['Home', 'About', 'Events', 'Give']);
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const { pathname } = useLocation();
+  const [menuState, setMenuState] = useState({ open: false, path: pathname });
   const [scrolled, setScrolled] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [dropdownState, setDropdownState] = useState({ label: null, path: pathname });
   const { isAuthenticated, user, logout } = useAuth();
   const { isDark } = useTheme();
   const navigate = useNavigate();
+
+  const isOpen = menuState.path === pathname ? menuState.open : false;
+  const setIsOpen = (next) =>
+    setMenuState((prev) => ({
+      open: typeof next === 'function' ? next(prev.path === pathname ? prev.open : false) : next,
+      path: pathname,
+    }));
+
+  const activeDropdown = dropdownState.path === pathname ? dropdownState.label : null;
+  const setActiveDropdown = (next) =>
+    setDropdownState((prev) => ({
+      label: typeof next === 'function' ? next(prev.path === pathname ? prev.label : null) : next,
+      path: pathname,
+    }));
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -38,16 +53,19 @@ const Navbar = () => {
 
   const navRef = useRef(null);
 
-  // Close the open dropdown when clicking outside the navbar or pressing Escape
+  // Close the open dropdown or mobile menu when clicking outside the navbar or pressing Escape
   useEffect(() => {
-    if (activeDropdown === null) return;
+    if (activeDropdown === null && !isOpen) return;
     const handleClickOutside = (e) => {
       if (navRef.current && !navRef.current.contains(e.target)) {
-        setActiveDropdown(null);
+        setDropdownState({ label: null, path: pathname });
       }
     };
     const handleEscape = (e) => {
-      if (e.key === 'Escape') setActiveDropdown(null);
+      if (e.key === 'Escape') {
+        setDropdownState({ label: null, path: pathname });
+        setMenuState({ open: false, path: pathname });
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleEscape);
@@ -55,7 +73,7 @@ const Navbar = () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, [activeDropdown]);
+  }, [activeDropdown, isOpen, pathname]);
 
   const handleLogout = async () => {
     await logout();
@@ -89,7 +107,7 @@ const Navbar = () => {
               const iconOnly = ICON_ONLY_LABELS.has(item.label) && !!ItemIcon;
 
               return item.children ? (
-                <div key={item.label} className="relative group">
+                <div key={`${item.label}-${item.path}`} className="relative group">
                   <button
                     type="button"
                     onClick={() => toggleDropdown(item.label)}
@@ -141,7 +159,7 @@ const Navbar = () => {
                 </div>
               ) : (
                 <NavLink
-                  key={item.label}
+                  key={`${item.label}-${item.path}`}
                   to={item.path}
                   title={iconOnly ? item.label : undefined}
                   aria-label={iconOnly ? item.label : undefined}
@@ -242,7 +260,7 @@ const Navbar = () => {
             const ItemIcon = NAV_ICONS[item.label];
 
             return item.children ? (
-              <div key={item.label}>
+              <div key={`${item.label}-${item.path}`}>
                 <button
                   type="button"
                   onClick={() => toggleDropdown(item.label)}
@@ -289,7 +307,7 @@ const Navbar = () => {
               </div>
             ) : (
               <NavLink
-                key={item.label}
+                key={`${item.label}-${item.path}`}
                 to={item.path}
                 className={({ isActive }) =>
                   `min-h-[44px] flex items-center gap-2.5 px-4 py-3 text-sm font-medium rounded-xl transition-colors ${

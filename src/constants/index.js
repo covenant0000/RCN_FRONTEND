@@ -62,14 +62,11 @@ export const NAV_ITEMS = [
     ],
   },
   {
-    label: 'Conferences',
+    label: 'Events',
     path: '#',
     children: [
-      { label: 'IEC', path: '/conferences/iec' },
-      { label: 'Eaglets Conference', path: '/conferences/eaglets' },
-      { label: 'Lioness Conference', path: '/conferences/lioness' },
-      { label: 'Ministers Conference', path: '/conferences/ministers' },
-      { label: 'Festival of Glory', path: '/conferences/fog' },
+      { label: 'RCN Global Conference', path: '/conferences/iec' },
+      { label: 'RCN Anambra Events', path: '/events' },
     ],
   },
   { label: 'Sermons', path: '/sermons' },
