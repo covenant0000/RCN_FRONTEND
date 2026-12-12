@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, MapPin, Search, Filter, Clock, ChevronRight } from 'lucide-react';
+import { Calendar, MapPin, Search, Filter, Clock, ChevronRight, ArrowRight } from 'lucide-react';
 import PublicLayout from '../components/layout/PublicLayout';
 import {
   PageHero, Card, Badge, LoadingScreen, Pagination, EmptyState
 } from '../components/ui';
 import { mockEvents, paginateMock } from '../services/mock/mockData';
+import { ANAMBRA_EVENTS } from '../constants/anambraEvents';
 
 const CATEGORIES = ['All', 'CONFERENCE', 'YOUTH', 'WOMEN', 'MINISTERS', 'WORSHIP'];
 
@@ -64,6 +65,39 @@ const EventsPage = () => {
 
       <section className="section-padding bg-white dark:bg-[#0D1527]">
         <div className="container-custom">
+
+          {/* ── RCN Anambra Events cards ───────────────────────────────────── */}
+          <div className="mb-14">
+            <h2 className="font-display text-2xl font-bold text-primary dark:text-white mb-2">
+              RCN Anambra Events
+            </h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+              Regular gatherings of RCN Anambra. Click any event to learn more.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              {ANAMBRA_EVENTS.map((ev) => (
+                <Link
+                  key={ev.slug}
+                  to={`/events/${ev.slug}`}
+                  className="group flex flex-col justify-between p-6 rounded-2xl bg-primary-gradient text-white hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A84F]"
+                >
+                  <div>
+                    <h3 className="font-display text-lg font-bold mb-1 group-hover:text-[#D4A84F] transition-colors">
+                      {ev.name}
+                    </h3>
+                    {ev.tagline && (
+                      <p className="text-white/70 text-sm mt-1 line-clamp-2">{ev.tagline}</p>
+                    )}
+                  </div>
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-[#D4A84F] text-sm font-semibold">
+                    Learn more
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* Search & Filter */}
           <div className="flex flex-col lg:flex-row gap-4 mb-10">
             <div className="relative flex-1">

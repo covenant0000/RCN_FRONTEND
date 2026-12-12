@@ -1,4 +1,5 @@
 import { CONFERENCES } from './conferences';
+import { ANAMBRA_EVENTS } from './anambraEvents';
 
 // API Configuration
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
@@ -74,7 +75,14 @@ export const NAV_ITEMS = [
           path: `/conferences/${conf.slug}`,
         })),
       },
-      { label: 'RCN Anambra Events', path: '/events' },
+      {
+        label: 'RCN Anambra Events',
+        path: '/events',
+        children: ANAMBRA_EVENTS.map((ev) => ({
+          label: ev.name,
+          path: `/events/${ev.slug}`,
+        })),
+      },
     ],
   },
   { label: 'Sermons', path: '/sermons' },

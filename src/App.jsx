@@ -23,6 +23,7 @@ import PublicDepartmentsPage from './pages/DepartmentsPage';
 import JoinDepartmentPage from './pages/JoinDepartmentPage';
 import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
+import AnambraEventDetailPage from './pages/AnambraEventDetailPage';
 
 // Auth Pages
 import LoginPage from './pages/auth/LoginPage';
@@ -72,7 +73,8 @@ function App() {
             <Route path="/sermons" element={<SermonsPage />} />
             <Route path="/sermons/:id" element={<SermonDetailPage />} />
             <Route path="/events" element={<EventsPage />} />
-            <Route path="/events/:id" element={<EventDetailPage />} />
+            {/* Anambra event slugs — checked before the generic :id fallback */}
+            <Route path="/events/:slug" element={<AnambraEventDetailPage />} />
             <Route path="/announcements" element={<AnnouncementsPage />} />
             <Route path="/give" element={<GivePage />} />
             <Route path="/prayer" element={<PrayerPage />} />
