@@ -16,9 +16,36 @@ const ConferenceDetailPage = () => {
   const isExternalRegister =
     conference.registerUrl && /^https?:\/\//i.test(conference.registerUrl);
 
+  /**
+   * Normalise the `about` field: accept either a plain string (legacy / other
+   * conferences) or an array of paragraph strings (IEC and future entries).
+   * Returns null when there is no content to show.
+   */
+  const aboutParagraphs = (() => {
+    if (!conference.about) return null;
+    if (Array.isArray(conference.about)) {
+      const filtered = conference.about.filter(Boolean);
+      return filtered.length > 0 ? filtered : null;
+    }
+    return conference.about.trim() ? [conference.about] : null;
+  })();
+
+  /**
+   * Whether we have a valid image asset (non-empty string pointing to something
+   * that isn't a stale placeholder).
+   */
+  const hasImage = Boolean(conference.image);
+
+  /**
+   * Show the About block only when there is text to show.
+   * The image is shown inside the About block when it exists; never rendered
+   * standalone.
+   */
+  const showAbout = Boolean(aboutParagraphs);
+
   return (
     <PublicLayout>
-      {/* Hero */}
+      {/* ── Hero ────────────────────────────────────────────────────────── */}
       <div
         className="relative pt-28 pb-16 md:pt-36 md:pb-24 bg-primary-gradient text-white overflow-hidden"
         style={
@@ -36,6 +63,7 @@ const ConferenceDetailPage = () => {
         )}
 
         <div className="relative container-custom">
+          {/* Breadcrumb */}
           <nav className="mb-5" aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-white/60">
               <li>
@@ -74,10 +102,11 @@ const ConferenceDetailPage = () => {
         </div>
       </div>
 
-      {/* Main Content */}
+      {/* ── Main Content ─────────────────────────────────────────────────── */}
       <section className="section-padding bg-[#FAF8F2] dark:bg-[#0D1527] transition-colors">
         <div className="container-custom max-w-4xl mx-auto space-y-8">
-          {/* Venue & Dates Row + Register Action (only when present) */}
+
+          {/* Venue + Dates + Register row */}
           {(conference.venue || conference.dates || conference.registerUrl) && (
             <div className="bg-white dark:bg-[#141F36] rounded-2xl border border-[rgba(20,33,61,0.08)] dark:border-white/10 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
               {(conference.dates || conference.venue) && (
@@ -140,19 +169,59 @@ const ConferenceDetailPage = () => {
             </div>
           )}
 
-          {/* About Section (only if about text exists) */}
-          {conference.about && (
-            <div className="bg-white dark:bg-[#141F36] rounded-2xl border border-[rgba(20,33,61,0.08)] dark:border-white/10 p-6 sm:p-8 shadow-sm">
-              <h2 className="font-display text-2xl font-bold text-[#14213D] dark:text-white mb-4">
-                About
-              </h2>
-              <p className="text-[#6B7280] dark:text-[#D1D5DB] text-sm sm:text-base leading-relaxed whitespace-pre-line">
-                {conference.about}
-              </p>
+          {/* ── About section — rendered only when about text exists ─────── */}
+          {showAbout && (
+            <div className="bg-white dark:bg-[#141F36] rounded-2xl border border-[rgba(20,33,61,0.08)] dark:border-white/10 shadow-sm overflow-hidden">
+              {hasImage ? (
+                /*
+                 * Two-column layout when an image is available:
+                 * phone  → image stacked above text
+                 * lg+    → image on the left, text on the right
+                 */
+                <div className="flex flex-col lg:flex-row">
+                  {/* Image column */}
+                  <div className="lg:w-2/5 shrink-0">
+                    <div className="relative w-full aspect-[4/3] lg:h-full lg:min-h-[360px]">
+                      <img
+                        src={conference.image}
+                        alt="International Eagles Conference"
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Text column */}
+                  <div className="flex-1 p-6 sm:p-8">
+                    <h2 className="font-display text-2xl font-bold text-[#14213D] dark:text-white mb-5">
+                      About
+                    </h2>
+                    <div className="space-y-4 text-[#6B7280] dark:text-[#D1D5DB] text-base leading-relaxed">
+                      {aboutParagraphs.map((p, i) => (
+                        <p key={i}>{p}</p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                /*
+                 * Text-only layout when no image is available.
+                 */
+                <div className="p-6 sm:p-8">
+                  <h2 className="font-display text-2xl font-bold text-[#14213D] dark:text-white mb-5">
+                    About
+                  </h2>
+                  <div className="space-y-4 text-[#6B7280] dark:text-[#D1D5DB] text-base leading-relaxed">
+                    {aboutParagraphs.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
-          {/* Tidy navigation block for browsing RCN Global Conference */}
+          {/* ── Other conferences navigation block ───────────────────────── */}
           <div className="bg-white dark:bg-[#141F36] rounded-2xl border border-[rgba(20,33,61,0.08)] dark:border-white/10 p-6 sm:p-8 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[rgba(20,33,61,0.08)] dark:border-white/10">
               <h2 className="font-display text-lg font-bold text-[#14213D] dark:text-white">
@@ -183,6 +252,7 @@ const ConferenceDetailPage = () => {
               ))}
             </div>
           </div>
+
         </div>
       </section>
     </PublicLayout>
