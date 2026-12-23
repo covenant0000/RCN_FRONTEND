@@ -1,5 +1,6 @@
 import Navbar from '../navigation/Navbar';
 import Footer from './Footer';
+import BackToTop from './BackToTop';
 
 const PublicLayout = ({ children }) => {
   return (
@@ -7,6 +8,7 @@ const PublicLayout = ({ children }) => {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      <BackToTop />
     </div>
   );
 };
