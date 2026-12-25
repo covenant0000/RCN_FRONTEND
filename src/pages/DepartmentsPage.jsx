@@ -28,25 +28,32 @@ export const getDepartmentStorageKey = (userId) =>
 
 // Preserved icon mapping for dashboard widgets
 export const DEPARTMENT_ICONS = {
+  // legacy dep-00x IDs (mock data / dashboard)
   'dep-001': Music,
   'dep-002': Flame,
   'dep-003': Globe2,
   'dep-004': Users,
   'dep-005': Radio,
   'dep-006': Sparkles,
+  // RCN Anambra departments (by slug)
+  'church-care': Heart,
+  ushering: Users,
   protocol: UserCheck,
+  choir: Music,
+  children: Smile,
+  media: Megaphone,
+  missions: Globe2,
+  // legacy RCN Lagos slugs (kept for join-department / member storage compat)
   'sanctuary-keepers': Sparkles,
   'follow-up': UserPlus,
   medical: HeartPulse,
   welfare: Heart,
-  ushering: Users,
   technical: Sliders,
   'sweet-psalmist': Music,
   'prayer-cell': Flame,
   'media-publicity': Megaphone,
   'logistics-security': Shield,
   facility: Building2,
-  children: Smile,
 };
 
 const DepartmentsPage = () => {

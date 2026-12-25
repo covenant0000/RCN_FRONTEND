@@ -15,6 +15,7 @@ import {
   Shield,
   Building2,
   Smile,
+  Globe2,
   Maximize2,
   Minimize2,
   ChevronDown,
@@ -35,6 +36,7 @@ const ICON_MAP = {
   Shield,
   Building2,
   Smile,
+  Globe2,
 };
 
 const DepartmentCard = ({ department }) => {
